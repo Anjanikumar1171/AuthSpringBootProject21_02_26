@@ -34,4 +34,17 @@ public class UserController {
 
     }
 
+     @DeleteMapping("/{userId}")
+    public void deleteUserById(@PathVariable String userId) {
+        servce.deleteUser(userId);
+    }
+
+
+    @PutMapping("/{userId}")
+    public ResponseEntity<UserDto> updateUserById(@RequestBody UserDto userDto, @PathVariable String userId) {
+
+
+       return ResponseEntity.ok(servce.updateUser(userDto,userId));
+    }
+
 }
