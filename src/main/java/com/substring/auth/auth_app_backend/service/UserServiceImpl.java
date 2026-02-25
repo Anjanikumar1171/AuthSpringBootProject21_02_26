@@ -3,14 +3,12 @@ package com.substring.auth.auth_app_backend.service;
 import com.substring.auth.auth_app_backend.dtos.UserDto;
 import com.substring.auth.auth_app_backend.entities.Provider;
 import com.substring.auth.auth_app_backend.entities.User;
+import com.substring.auth.auth_app_backend.exceptions.ResourceNotFoundException;
 import com.substring.auth.auth_app_backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -43,7 +41,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDto getUserByEmail(String email) {
 
-      userRepository.findByEmail(email).orElseThrow(() -> new IllegalArgumentException("Email Not Found"));
+      userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("Email Not Found"));
         return modelMapper.map(userRepository.findByEmail(email), UserDto.class);
     }
 
@@ -58,8 +56,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public Iterable<UserDto> getALlUser() {
-
         return userRepository.findAll()
                 .stream()
                 .map(user -> modelMapper.map(user, UserDto.class))
